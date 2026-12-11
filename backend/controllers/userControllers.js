@@ -76,3 +76,71 @@ exports.createUser = async(req, res) => {
         })
     }
 }
+
+// put user by id
+exports.updateUserbyId = async(req, res) => {
+    try{
+        const userId = users.findIndex(u => u.id === parseInt(req.params.id));
+        if(userId === -1){
+            return res.status(400).json({
+                success: false,
+                message: "User not found",
+                error: "No user found with the given id"
+            })
+        }
+        const { name, age, email, location } = req.body;
+        users[userId] = {
+            ...users[userId],
+            name,
+            age,
+            email,
+            location
+        }
+        res.status(200).json({
+            success: true,
+            message: "User updated successfully",
+            data: users[userId]
+        })
+    }
+    catch(error){
+        res.status(500).json({
+            success: false,
+            message: "Internal server error",
+            error: error.message
+        })
+    }
+}
+
+// delete user by id
+exports.deleteUserbyId = async(req, res) => {
+    try{
+        const userId = users.findIndex(u => u.id === parseInt(req.params.id));
+        if(userId === -1){
+            return res.status(400).json({
+                success: false,
+                message: "User not found",
+                error: "No user found with the given id"
+            })
+        }
+        users.splice(userId, 1);
+        res.status(200).json({
+            success: true,
+            message: "User deleted successfully"
+        })
+    }
+    catch(error){
+        res.status(500).json({
+            success: false,
+            message: "Internal server error",
+            error: error.message
+        })
+    }
+}
+
+module.exports = {
+    getAllUsers,
+    getAllUsersbyId,
+    createUser,
+    updateUserbyId,
+    deleteUserbyId
+}
