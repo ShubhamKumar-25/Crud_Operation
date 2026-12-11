@@ -111,6 +111,33 @@ exports.updateUserbyId = async(req, res) => {
     }
 }
 
+// Patch update
+exports.patchUserbyId = async(req, res) => {
+    try{
+        const userId = users.find(u => u.id === parseInt(req.params.id));
+        if(!userId){
+            return res.status(400).json({
+                success: false,
+                message: "User not found",
+                error: "No user found with the given id"
+            })
+        }
+        Object.assign(userId, req.body);
+        res.status(200).json({
+            success: true,
+            message: "User updated successfully",
+            data: userId
+        })
+    }
+    catch(error){
+        res.status(500).json({
+            success: false,
+            message: "Internal server error",
+            error: error.message
+        })
+    }
+}
+
 // delete user by id
 exports.deleteUserbyId = async(req, res) => {
     try{
@@ -137,10 +164,3 @@ exports.deleteUserbyId = async(req, res) => {
     }
 }
 
-module.exports = {
-    getAllUsers,
-    getAllUsersbyId,
-    createUser,
-    updateUserbyId,
-    deleteUserbyId
-}
